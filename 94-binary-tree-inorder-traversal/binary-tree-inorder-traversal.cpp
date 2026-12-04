@@ -12,17 +12,16 @@
 class Solution {
 public:
 
-    vector<int> kardo(TreeNode *node, vector<int> &res){
-        if(node == nullptr) return res;
+    void kardo(TreeNode *node, vector<int> &res){
+        if(node == nullptr) return ;
         kardo(node->left,res);
         res.push_back(node->val);
         kardo(node->right,res);
-        return res;
     }
 
     vector<int> inorderTraversal(TreeNode* root) {
-        vector<int> res;
-        res =  kardo(root,res);
+        vector<int> res; 
+        kardo(root,res);
         return res;
     }
 };
