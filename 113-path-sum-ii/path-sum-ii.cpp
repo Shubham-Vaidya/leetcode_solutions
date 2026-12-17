@@ -12,7 +12,7 @@
 class Solution {
 public:
 
-    void milaKya(TreeNode* node, int targetSum, int sum, vector<vector<int>> &res, vector<int> ans){
+    void milaKya(TreeNode* node, int targetSum, int sum, vector<vector<int>> &res, vector<int> &ans){
         if(node == nullptr) return;
         sum = sum + node->val;
 
@@ -27,6 +27,7 @@ public:
         }
         milaKya(node->left,targetSum,sum,res,ans);
         milaKya(node->right,targetSum,sum,res,ans);
+        ans.pop_back();
         return;
     }
 
