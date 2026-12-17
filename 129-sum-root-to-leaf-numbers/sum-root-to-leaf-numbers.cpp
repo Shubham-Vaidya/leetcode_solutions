@@ -12,23 +12,24 @@
 class Solution {
 public:
 
-    int sumBanao(TreeNode* node, int sum, int &finalsum){
-        if(node == nullptr) return 0;
+    void sumBanao(TreeNode* node, int sum, int &finalsum){
+        if(node == nullptr) return ;
 
         sum = sum*10 + node->val;
 
         if(node->left == nullptr && node->right == nullptr){
             finalsum += sum;
-            // return;
+            return;
         }
 
         sumBanao(node->left,sum,finalsum);
         sumBanao(node->right,sum,finalsum);
-        return finalsum;
+        return ;
     }
 
     int sumNumbers(TreeNode* root) {
         int finalsum = 0;
-        return sumBanao(root,0,finalsum);
+        sumBanao(root,0,finalsum);
+        return finalsum;
     }
 };
