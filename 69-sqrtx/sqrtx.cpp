@@ -1,15 +1,22 @@
 class Solution {
 public:
     int mySqrt(int x) {
-        long long res = 0;
-        for(long long i = 0 ; i <= x ; i++){
-            long long num = i*i;
-            if(num <= x)
-                res = i;
-            else{
-                break;
+        long long low = 0;
+        long long high = x;
+        long long ans = 0;
+
+        while(low <= high) {
+            long long mid = low + (high - low) / 2;
+
+            if(mid * mid <= x) {
+                ans = mid;
+                low = mid + 1;
+            }
+            else {
+                high = mid - 1;
             }
         }
-        return int(res);
+
+        return ans;
     }
 };
