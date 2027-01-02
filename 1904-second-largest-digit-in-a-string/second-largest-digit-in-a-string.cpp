@@ -1,20 +1,22 @@
 class Solution {
 public:
     int secondHighest(string s) {
-        set<int> st;
+        int largest = -1, second = -1;
 
-        for(int i = 0; i < s.size(); i++) {
-            if(isdigit(s[i])) {
-                st.insert(s[i] - '0');
+        for(char ch : s) {
+            if(isdigit(ch)) {
+                int num = ch - '0';
+
+                if(num > largest) {
+                    second = largest;
+                    largest = num;
+                }
+                else if(num < largest && num > second) {
+                    second = num;
+                }
             }
         }
 
-        if(st.size() >= 2) {
-            auto it = st.rbegin();
-            it++;
-            return *it;
-        }
-
-        return -1;
+        return second;
     }
 };
